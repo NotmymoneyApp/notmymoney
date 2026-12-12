@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>notmymoney</title>
-<meta name="claude:search" content="Ein Produktscanner fürs Handy: Barcode scannen oder Molkereicode eintippen, und die App warnt, wenn das Produkt von der Unternehmensgruppe Theo Müller stammen könnte. Rote, orange und grüne Ergebnis-Karten, eine erweiterbare Markenliste und ein Verlauf. Ähnlich wie ein Boykott- oder Herkunfts-Checker.">
+<meta name="claude:search" content="Ein Produktscanner fürs Handy: Barcode scannen oder Molkereicode eintippen, und die App warnt, wenn das Produkt von der Unternehmensgruppe Theo Müller stammen könnte. Rote, orange und grüne Ergebnis-Karten und eine erweiterbare Markenliste. Ähnlich wie ein Boykott- oder Herkunfts-Checker.">
 <meta name="theme-color" content="#ff8fc7">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff8fc7'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='white' stroke-width='6'/%3E%3Cpath d='M19 45 45 19' stroke='white' stroke-width='6'/%3E%3C/svg%3E">
@@ -81,8 +81,6 @@ details{margin-top:20px}summary{font-weight:800;cursor:pointer;min-height:44px;d
   <p class="hint">Steht meist klein auf Deckel oder Rand: <span class="oval">DE<br>BY 718<br>EG</span></p>
   <label for="marke">Marke suchen</label>
   <form class="row" id="f-marke"><input id="marke" autocomplete="off" placeholder="z. B. Milbona"><button class="pri">Prüfen</button></form>
-  <h3>Zuletzt geprüft</h3>
-  <ul class="list" id="hist"></ul>
 </section>
 
 <section id="v-liste" hidden>
@@ -126,7 +124,7 @@ details{margin-top:20px}summary{font-weight:800;cursor:pointer;min-height:44px;d
 </main>
 <nav><button type="button" data-v="scan" aria-current="page">Prüfen</button><button type="button" data-v="liste">Liste</button><button type="button" data-v="info">Infos</button></nav>
 
-<script>const VERSION = '1.1.1';
+<script>const VERSION = '1.1.2';
 const GRUND = {"stand": "2026-12-12", "hinweis": "Diese Datei ist die Grundliste der App. Einträge einfach ergänzen. sicher = gehört zu Müller, moeglich = wird u. a. von Müller hergestellt.", "molkereicodes": [{"code": "BY 718", "werk": "Molkerei Alois Müller, Aretsried", "stufe": "sicher"}, {"code": "BY 103", "werk": "Molkerei Weihenstephan, Freising", "stufe": "sicher"}, {"code": "SN 016", "werk": "Sachsenmilch, Leppersdorf", "stufe": "sicher"}], "marken": [{"name": "Müller", "alias": ["Molkerei Alois Müller", "Müllermilch", "Mueller", "Muller", "Müller Corner", "Joghurt mit der Ecke", "Froop", "Müllerlight"], "stufe": "sicher", "info": "Hauptmarke der Unternehmensgruppe Theo Müller"}, {"name": "Weihenstephan", "alias": ["Molkerei Weihenstephan"], "stufe": "sicher", "info": "Müller-Marke (Freising)"}, {"name": "Sachsenmilch", "alias": [], "stufe": "sicher", "info": "Müller-Marke (Leppersdorf)"}, {"name": "Käserei Loose", "alias": ["Loose"], "stufe": "sicher", "info": "Müller-Tochter (Leppersdorf)"}, {"name": "Landliebe", "alias": [], "stufe": "sicher", "info": "seit 2023 bei Müller (von FrieslandCampina)"}, {"name": "Südmilch", "alias": [], "stufe": "sicher", "info": "seit 2023 bei Müller (von FrieslandCampina)"}, {"name": "Elinas", "alias": [], "stufe": "sicher", "info": "von Müller übernommen (von Hochwald)"}, {"name": "Lünebest", "alias": ["Luenebest"], "stufe": "sicher", "info": "von Müller übernommen (von Hochwald)"}, {"name": "Homann", "alias": ["Homann Feinkost"], "stufe": "sicher", "info": "Feinkost-Sparte von Müller"}, {"name": "Nadler", "alias": [], "stufe": "sicher", "info": "Homann-Marke (Müller)"}, {"name": "Hamker", "alias": [], "stufe": "sicher", "info": "Homann-Marke (Müller)"}, {"name": "Almhof", "alias": [], "stufe": "sicher", "info": "Müller-Marke in den Niederlanden"}, {"name": "Biac", "alias": [], "stufe": "moeglich", "laden": "Aldi Süd / Aldi Nord", "info": "Probiotischer Drink, Joghurt"}, {"name": "Desira", "alias": [], "stufe": "moeglich", "laden": "Aldi Süd", "info": "Joghurt, Milchreis, Buttermilch-Dessert, Kefir"}, {"name": "Grazil", "alias": ["Sontner Grazil"], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Joghurt-Drink"}, {"name": "Gutes Land", "alias": [], "stufe": "moeglich", "laden": "Netto Marken-Discount", "info": "Frischkäse, Kefir, Milchdrink"}, {"name": "Gut & Günstig", "alias": ["Gut&Günstig", "Gut und Günstig"], "stufe": "moeglich", "laden": "Edeka", "info": "Buttermilch, Kefir"}, {"name": "Hofburger", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Gouda, Maasdamer"}, {"name": "ja!", "alias": [], "stufe": "moeglich", "laden": "REWE", "info": "Buttermilch"}, {"name": "K-Classic", "alias": ["K Classic", "KClassic"], "stufe": "moeglich", "laden": "Kaufland", "info": "Sahne-Milchreis, Joghurt"}, {"name": "Landfein", "alias": [], "stufe": "moeglich", "laden": "Norma", "info": "Buttermilch-Dessert, Joghurt"}, {"name": "Milbona", "alias": [], "stufe": "moeglich", "laden": "Lidl", "info": "Butter, Gouda, Joghurt, Milchreis"}, {"name": "Milfina", "alias": [], "stufe": "moeglich", "laden": "Aldi Süd", "info": "Butter"}, {"name": "Milsa+", "alias": ["Milsa"], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Joghurt"}, {"name": "Milsani", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "H-Milch, Joghurt, Milchreis, Buttermilch"}, {"name": "Sontner", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Joghurt"}, {"name": "Ursi", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Sahne-Milchreis, Pudding"}, {"name": "Lyttos", "alias": [], "stufe": "moeglich", "laden": "Aldi", "info": "Griechischer Joghurt, laut Open Food Facts mit BY 718"}, {"name": "Envia", "alias": [], "stufe": "moeglich", "laden": "Lidl (Frankreich)", "info": "laut Open Food Facts mit BY 718"}, {"name": "Edeka Herzstücke", "alias": ["Herzstücke"], "stufe": "moeglich", "laden": "Edeka", "info": "Skyr, laut Open Food Facts mit BY 718"}, {"name": "T.M.A. Handelsgesellschaft", "alias": ["T.M.A.", "T. M. A.", "TMA Handelsgesellschaft"], "stufe": "moeglich", "info": "Hersteller-Angabe auf vielen Müller-Handelsmarken, Zugehörigkeit nicht bestätigt"}], "ean_praefixe": [{"praefix": "4025500", "info": "Barcode-Präfix der Molkerei Alois Müller", "stufe": "sicher"}, {"praefix": "40255", "laenge": 8, "info": "Kurz-Barcode (EAN-8) der Molkerei Alois Müller", "stufe": "sicher"}, {"praefix": "4008452", "info": "Barcode-Präfix von Weihenstephan", "stufe": "sicher"}, {"praefix": "4067517", "info": "Barcode-Präfix von Landliebe", "stufe": "sicher"}], "eans": []};</script>
 <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
 <script>
@@ -139,7 +137,7 @@ const store = {
 };
 let grund = GRUND || { molkereicodes: [], marken: [], ean_praefixe: [], eans: [] };
 let eigen = store.get('nm-eigen', { molkereicodes: [], marken: [], eans: [] });
-let hist = store.get('nm-hist', []);
+try { localStorage.removeItem('nm-hist') } catch {}
 
 const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9+!]/g, '');
 const normCode = s => { const m = String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^DE/, '').replace(/EG$|EWG$|EC$|CE$/, '').match(/^([A-Z]{2})0*(\d{1,4})$/); return m ? m[1] + ' ' + m[2].padStart(3, '0') : null };
@@ -178,10 +176,6 @@ function zeige(r) {
     ${txt ? `<p>${esc(txt)}</p>` : ''}${gruende ? `<ul>${gruende}</ul>` : ''}
     ${r.ean ? `<div class="row"><button type="button" data-merk="${esc(r.ean)}">Barcode als Müller merken</button>${r.off ? `<a style="color:inherit;align-self:center" href="https://world.openfoodfacts.org/product/${esc(r.ean)}">Bei Open Food Facts</a>` : ''}</div>` : ''}</div>`;
   $('#out').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  if (r.stufe !== 'unbek' || r.ean) {
-    hist = [{ t: Date.now(), stufe: r.stufe, label: r.name || r.ean || r.label }, ...hist].slice(0, 30);
-    store.set('nm-hist', hist); malHist();
-  }
 }
 function bewerte(gruende) {
   return gruende.some(g => g.s === 'sicher') ? 'sicher' : gruende.some(g => g.s === 'moeglich') ? 'moeglich' : 'nein';
@@ -303,10 +297,7 @@ $('#out').addEventListener('click', e => {
   b.textContent = 'Gemerkt'; b.disabled = true;
 });
 
-/* Verlauf & Liste */
-function malHist() {
-  $('#hist').innerHTML = hist.length ? hist.map(h => `<li><span>${esc(h.label)}<small>${new Date(h.t).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}</small></span>${h.stufe === 'sicher' || h.stufe === 'moeglich' ? `<span class="tag ${h.stufe}">${h.stufe === 'sicher' ? 'Müller' : 'vielleicht'}</span>` : ''}</li>`).join('') : '<li class="hint">Noch nichts geprüft.</li>';
-}
+/* Liste */
 const tag = s => `<span class="tag ${esc(s)}">${s === 'sicher' ? 'sicher' : 'möglich'}</span>`;
 const del = (typ, i) => `<button class="x" type="button" data-del="${typ}:${i}" aria-label="Löschen">Löschen</button>`;
 function malListe() {
@@ -343,7 +334,7 @@ function geh(v) { if (!views.includes(v)) v = 'scan'; views.forEach(x => $('#v-'
 document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { geh(b.dataset.v); if (location.hash !== '#' + b.dataset.v) history.replaceState(null, '', '#' + b.dataset.v) } });
 addEventListener('hashchange', () => geh(location.hash.slice(1)));
 
-function init() { $('#stand').textContent = 'Stand der Grundliste: ' + (grund.stand || 'unbekannt'); malListe(); malHist(); geh(location.hash.slice(1)) }
+function init() { $('#stand').textContent = 'Stand der Grundliste: ' + (grund.stand || 'unbekannt'); malListe(); geh(location.hash.slice(1)) }
 init();
 fetch('daten.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j?.marken) { grund = j; init() } }).catch(() => {});
 /* Versionscheck */
