@@ -1,2 +1,2 @@
-{"name":"notmymoney","short_name":"notmymoney","start_url":"./","display":"standalone","background_color":"#ffffff","theme_color":"#d7261e","lang":"de",
+{"name":"notmymoney","short_name":"notmymoney","start_url":"./","display":"standalone","background_color":"#ffffff","theme_color":"#ff8fc7","lang":"de",
 "icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}

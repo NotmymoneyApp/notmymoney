@@ -11,3 +11,9 @@ Produktdaten kommen live von [Open Food Facts](https://world.openfoodfacts.org).
 ## Liste erweitern
 
 Die Grundliste steht in [`daten.json`](daten.json): Marken, Molkereicodes, Barcode-Präfixe und einzelne Barcodes. Nach dem Bearbeiten `index.html` neu bauen ist nicht nötig, die App lädt `daten.json` beim Start. Eigene Einträge lassen sich außerdem direkt in der App unter „Liste“ hinzufügen (werden nur auf dem Gerät gespeichert).
+
+## Neue Version veröffentlichen
+
+1. In `index.html` die Zeile `const VERSION = '…'` hochzählen (z. B. `1.1.0` → `1.2.0`).
+2. In `version.json` dieselbe Nummer eintragen, bei `notiz` kurz beschreiben, was neu ist.
+3. Beide Dateien hochladen. Wer die App öffnet, bekommt dann oben den Hinweis „Neue Version … ist da“ und kann mit einem Tipp aktualisieren.

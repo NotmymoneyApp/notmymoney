@@ -5,59 +5,69 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>notmymoney</title>
 <meta name="claude:search" content="Ein Produktscanner fürs Handy: Barcode scannen oder Molkereicode eintippen, und die App warnt, wenn das Produkt von der Unternehmensgruppe Theo Müller stammen könnte. Rote, orange und grüne Ergebnis-Karten, eine erweiterbare Markenliste und ein Verlauf. Ähnlich wie ein Boykott- oder Herkunfts-Checker.">
-<meta name="theme-color" content="#d7261e">
+<meta name="theme-color" content="#ff8fc7">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d7261e'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='white' stroke-width='6'/%3E%3Cpath d='M19 45 45 19' stroke='white' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff8fc7'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='white' stroke-width='6'/%3E%3Cpath d='M19 45 45 19' stroke='white' stroke-width='6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f3f3f3);--mut:light-dark(#5d5d5d,#b0b0b0);--line:light-dark(#e3e3e3,#2f2f2f);--card:light-dark(#f4f4f2,#1d1d1d);--red:#d7261e;--ora:#e98a00;--grn:#1f8a4c}
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff4fa,#241a33);--ink:light-dark(#2a1940,#fdf2ff);--mut:light-dark(#6e5a85,#cbb8e0);--line:light-dark(#2a1940,#fdf2ff);--card:light-dark(#ffffff,#33264a);--pink:#ff8fc7;--lila:#c9b6ff;--red:#ff6f7d;--ora:#ffd166;--grn:#8ee6c0;--blue:#9ad8ff;--sh:4px 4px 0 var(--line)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
-header{background:var(--red);color:#fff;padding:18px 16px 22px}
-header div{max-width:640px;margin:auto}
-h1{font-size:34px;line-height:1.05;margin:0;font-weight:900}
-header p{margin:6px 0 0;opacity:.92}
-main{max-width:640px;margin:auto;padding:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:92px;background-image:radial-gradient(circle at 12% 30%,light-dark(#ffd6ec,#3a2752) 0 90px,transparent 91px),radial-gradient(circle at 92% 70%,light-dark(#d9f5ff,#2c3352) 0 120px,transparent 121px);background-attachment:fixed}
+header{background:var(--pink);color:#2a1940;padding:22px 16px 26px;border-bottom:3px solid #2a1940;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-45px;top:-45px;width:120px;height:120px;border-radius:50%;background:var(--ora);border:3px solid #2a1940}
+header::before{content:"";position:absolute;right:90px;bottom:-40px;width:80px;height:80px;border-radius:50%;background:var(--grn);border:3px solid #2a1940}
+header div{max-width:640px;margin:auto;position:relative;z-index:1;padding-right:64px}
+h1,h2,h3,#scan,button{font-family:Fredoka,Nunito,sans-serif}
+h1{font-size:44px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.5px}
+header p{margin:6px 0 0;font-weight:700;font-size:17px}
+main{max-width:640px;margin:auto;padding:18px 16px}
 section[hidden]{display:none}
-button,input,select{font:inherit;font-size:16px}
-button{min-height:46px;border-radius:12px;border:0;padding:0 16px;font-weight:700;cursor:pointer;background:var(--card);color:var(--ink)}
-button.pri{background:var(--ink);color:var(--bg)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ora);outline-offset:2px}
-input,select{width:100%;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
-label{display:block;font-weight:700;margin:14px 0 6px}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>input{flex:1 1 160px}
-#scan{width:100%;min-height:120px;font-size:26px;font-weight:900;background:var(--ink);color:var(--bg);border-radius:20px;display:flex;align-items:center;justify-content:center;gap:14px}
-#cam{position:relative;border-radius:20px;overflow:hidden;background:#000;margin-top:12px;aspect-ratio:4/3}
+button,input,select{font-size:16px}
+input,select,textarea{font-family:inherit}
+button{min-height:48px;border-radius:999px;border:3px solid var(--line);padding:0 18px;font-weight:600;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:var(--sh);transition:transform .1s,box-shadow .1s}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+button.pri{background:var(--lila);color:#2a1940}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+input,select{width:100%;min-height:50px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+label{display:block;font-weight:800;margin:16px 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>input{flex:1 1 160px}
+#scan{width:100%;min-height:130px;font-size:28px;font-weight:700;background:var(--blue);color:#2a1940;border-radius:28px;display:flex;align-items:center;justify-content:center;gap:14px;box-shadow:6px 6px 0 var(--line)}
+#cam{position:relative;border-radius:28px;overflow:hidden;background:#000;margin-top:14px;aspect-ratio:4/3;border:3px solid var(--line)}
 #cam video{width:100%;height:100%;object-fit:cover;display:block}
-#cam i{position:absolute;left:10%;right:10%;top:50%;height:3px;background:var(--red);box-shadow:0 0 12px var(--red)}
-#cam button{position:absolute;right:10px;top:10px;background:#fff;color:#000}
-.res{border-radius:20px;padding:18px;margin-top:16px;color:#fff}
-.res h2{margin:0;font-size:30px;line-height:1.05;font-weight:900}
+#cam i{position:absolute;left:10%;right:10%;top:50%;height:4px;border-radius:4px;background:var(--pink);box-shadow:0 0 14px var(--pink)}
+#cam button{position:absolute;right:10px;top:10px}
+.res{border-radius:28px;padding:20px;margin-top:18px;color:#2a1940;border:3px solid var(--line);box-shadow:6px 6px 0 var(--line)}
+.res h2{margin:0;font-size:32px;line-height:1.05;font-weight:700}
 .res p{margin:8px 0 0}
 .res ul{margin:10px 0 0;padding-left:20px}
-.res .row{margin-top:12px}.res button{background:rgba(255,255,255,.18);color:#fff}
-.sicher{background:var(--red)}.moeglich{background:var(--ora);color:#1a1100}.moeglich button{color:#1a1100;background:rgba(0,0,0,.1)}.nein{background:var(--grn)}.unbek{background:var(--card);color:var(--ink)}.unbek button{background:var(--bg);color:var(--ink)}
+.res .row{margin-top:14px}.res button{background:#fff;color:#2a1940;border-color:#2a1940;box-shadow:3px 3px 0 #2a1940}
+.res a{color:#2a1940;font-weight:700}
+.sicher{background:var(--red)}.moeglich{background:var(--ora)}.nein{background:var(--grn)}.unbek{background:var(--card);color:var(--ink)}.unbek a{color:var(--ink)}
 .hint{color:var(--mut);font-size:14px;margin:8px 0 0}
-.oval{display:inline-flex;align-items:center;justify-content:center;border:2px solid currentColor;border-radius:50%;padding:6px 14px;font-size:12px;line-height:1.1;text-align:center;font-weight:700}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
-nav button{flex:1;max-width:200px;background:none;color:var(--mut)}
-nav button[aria-current]{color:var(--red)}
-h3{font-size:22px;margin:22px 0 6px}
+.oval{display:inline-flex;align-items:center;justify-content:center;border:2px solid currentColor;border-radius:50%;padding:6px 14px;font-size:12px;line-height:1.1;text-align:center;font-weight:800}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;margin:auto;background:var(--card);border:3px solid var(--line);border-radius:999px;display:flex;justify-content:center;padding:6px;box-shadow:var(--sh)}
+nav button{flex:1;border:0;box-shadow:none;background:none;color:var(--mut)}
+nav button:active{transform:none;box-shadow:none}
+nav button[aria-current]{background:var(--pink);color:#2a1940}
+h3{font-size:24px;margin:26px 0 8px;font-weight:700}
 .list{list-style:none;padding:0;margin:0}
-.list li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.list li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:2px dashed light-dark(#e8cfe0,#4a3a63)}
 .list small{display:block;color:var(--mut)}
-.tag{flex:none;font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;color:#fff}
-.tag.sicher{background:var(--red)}.tag.moeglich{background:var(--ora);color:#1a1100}
-.x{min-height:40px;padding:0 12px;flex:none}
-textarea{width:100%;min-height:140px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:13px/1.4 ui-monospace,monospace;padding:10px}
-details{margin-top:18px}summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.tag{flex:none;font-size:13px;font-weight:800;padding:3px 11px;border-radius:99px;color:#2a1940;border:2px solid #2a1940}
+.tag.sicher{background:var(--red)}.tag.moeglich{background:var(--ora)}.tag.nein{background:var(--grn)}
+.x{min-height:40px;padding:0 14px;flex:none;box-shadow:2px 2px 0 var(--line)}
+textarea{width:100%;min-height:140px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--ink);font:13px/1.4 ui-monospace,monospace;padding:10px}
+details{margin-top:20px}summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+#upd{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));max-width:520px;margin:auto;z-index:9;background:var(--grn);color:#2a1940;border:3px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:800}
+#upd[hidden]{display:none}#upd button{min-height:42px}
+.ver{text-align:center;color:var(--mut);font-size:13px;margin:26px 0 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><div><h1>notmymoney</h1><p>Damit dein Geld nicht bei den falschen landet</p></div></header>
+<div id="upd" role="status" hidden><span id="upd-t"></span><span class="row"><button type="button" id="upd-ok" class="pri">Jetzt aktualisieren</button><button type="button" id="upd-no">Später</button></span></div>
 <main>
 <section id="v-scan">
   <button id="scan" type="button"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>Barcode scannen</button>
@@ -103,16 +113,21 @@ details{margin-top:18px}summary{font-weight:700;cursor:pointer;min-height:44px;d
   <ul class="list">
     <li><span><b>Sicher Müller</b><small>Eigene Müller-Marke, Müller-Barcode oder Molkereicode eines Müller-Werks.</small></span><span class="tag sicher">rot</span></li>
     <li><span><b>Möglicherweise Müller</b><small>Handelsmarke, die u. a. Müller herstellt. Viele Discounter-Marken kommen aus mehreren Molkereien. Schau aufs Oval: steht dort BY 718, BY 103 oder SN 016, ist es Müller.</small></span><span class="tag moeglich">orange</span></li>
-    <li><span><b>Kein Treffer</b><small>Nichts auf der Liste. Das heißt nicht sicher Müller-frei, nur dass nichts bekannt ist.</small></span><span class="tag" style="background:var(--grn)">grün</span></li>
+    <li><span><b>Kein Treffer</b><small>Nichts auf der Liste. Das heißt nicht sicher Müller-frei, nur dass nichts bekannt ist.</small></span><span class="tag nein">grün</span></li>
   </ul>
   <h3>Woher die Daten kommen</h3>
-  <p>Die Grundliste stammt aus einem LinkedIn-Beitrag über Müller-Handelsmarken und wurde um bekannte Müller-Marken ergänzt (Weihenstephan, Sachsenmilch, Landliebe, Homann u. a.). Produktdaten zu Barcodes kommen live von <a href="https://world.openfoodfacts.org">Open Food Facts</a>, einer freien Datenbank, in die jeder Produkte eintragen kann.</p>
+  <p>Die Grundliste enthält bekannte Müller-Marken (Weihenstephan, Sachsenmilch, Landliebe, Homann u. a.) und Handelsmarken, die u. a. von Müller hergestellt werden. Produktdaten zu Barcodes kommen live von <a href="https://world.openfoodfacts.org">Open Food Facts</a>, einer freien Datenbank, in die jeder Produkte eintragen kann.</p>
   <p class="hint" id="stand"></p>
+  <h3>Version</h3>
+  <p>Installiert: <b id="ver-ist"></b><br><span id="ver-status" class="hint"></span></p>
+  <div class="row"><button type="button" id="ver-check">Nach Updates suchen</button></div>
 </section>
+<p class="ver" id="ver-fuss"></p>
 </main>
 <nav><button type="button" data-v="scan" aria-current="page">Prüfen</button><button type="button" data-v="liste">Liste</button><button type="button" data-v="info">Infos</button></nav>
 
-<script>const GRUND = {"stand": "2026-12-12", "hinweis": "Diese Datei ist die Grundliste der App. Einträge einfach ergänzen. sicher = gehört zu Müller, moeglich = wird u. a. von Müller hergestellt.", "molkereicodes": [{"code": "BY 718", "werk": "Molkerei Alois Müller, Aretsried", "stufe": "sicher"}, {"code": "BY 103", "werk": "Molkerei Weihenstephan, Freising", "stufe": "sicher"}, {"code": "SN 016", "werk": "Sachsenmilch, Leppersdorf", "stufe": "sicher"}], "marken": [{"name": "Müller", "alias": ["Molkerei Alois Müller", "Müllermilch", "Mueller", "Muller", "Müller Corner", "Joghurt mit der Ecke", "Froop", "Müllerlight"], "stufe": "sicher", "info": "Hauptmarke der Unternehmensgruppe Theo Müller"}, {"name": "Weihenstephan", "alias": ["Molkerei Weihenstephan"], "stufe": "sicher", "info": "Müller-Marke (Freising)"}, {"name": "Sachsenmilch", "alias": [], "stufe": "sicher", "info": "Müller-Marke (Leppersdorf)"}, {"name": "Käserei Loose", "alias": ["Loose"], "stufe": "sicher", "info": "Müller-Tochter (Leppersdorf)"}, {"name": "Landliebe", "alias": [], "stufe": "sicher", "info": "seit 2023 bei Müller (von FrieslandCampina)"}, {"name": "Südmilch", "alias": [], "stufe": "sicher", "info": "seit 2023 bei Müller (von FrieslandCampina)"}, {"name": "Elinas", "alias": [], "stufe": "sicher", "info": "von Müller übernommen (von Hochwald)"}, {"name": "Lünebest", "alias": ["Luenebest"], "stufe": "sicher", "info": "von Müller übernommen (von Hochwald)"}, {"name": "Homann", "alias": ["Homann Feinkost"], "stufe": "sicher", "info": "Feinkost-Sparte von Müller"}, {"name": "Nadler", "alias": [], "stufe": "sicher", "info": "Homann-Marke (Müller)"}, {"name": "Hamker", "alias": [], "stufe": "sicher", "info": "Homann-Marke (Müller)"}, {"name": "Almhof", "alias": [], "stufe": "sicher", "info": "Müller-Marke in den Niederlanden"}, {"name": "Biac", "alias": [], "stufe": "moeglich", "laden": "Aldi Süd / Aldi Nord", "info": "Probiotischer Drink, Joghurt"}, {"name": "Desira", "alias": [], "stufe": "moeglich", "laden": "Aldi Süd", "info": "Joghurt, Milchreis, Buttermilch-Dessert, Kefir"}, {"name": "Grazil", "alias": ["Sontner Grazil"], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Joghurt-Drink"}, {"name": "Gutes Land", "alias": [], "stufe": "moeglich", "laden": "Netto Marken-Discount", "info": "Frischkäse, Kefir, Milchdrink"}, {"name": "Gut & Günstig", "alias": ["Gut&Günstig", "Gut und Günstig"], "stufe": "moeglich", "laden": "Edeka", "info": "Buttermilch, Kefir"}, {"name": "Hofburger", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Gouda, Maasdamer"}, {"name": "ja!", "alias": [], "stufe": "moeglich", "laden": "REWE", "info": "Buttermilch"}, {"name": "K-Classic", "alias": ["K Classic", "KClassic"], "stufe": "moeglich", "laden": "Kaufland", "info": "Sahne-Milchreis, Joghurt"}, {"name": "Landfein", "alias": [], "stufe": "moeglich", "laden": "Norma", "info": "Buttermilch-Dessert, Joghurt"}, {"name": "Milbona", "alias": [], "stufe": "moeglich", "laden": "Lidl", "info": "Butter, Gouda, Joghurt, Milchreis"}, {"name": "Milfina", "alias": [], "stufe": "moeglich", "laden": "Aldi Süd", "info": "Butter"}, {"name": "Milsa+", "alias": ["Milsa"], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Joghurt"}, {"name": "Milsani", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "H-Milch, Joghurt, Milchreis, Buttermilch"}, {"name": "Sontner", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Joghurt"}, {"name": "Ursi", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Sahne-Milchreis, Pudding"}, {"name": "Lyttos", "alias": [], "stufe": "moeglich", "laden": "Aldi", "info": "Griechischer Joghurt, laut Open Food Facts mit BY 718"}, {"name": "Envia", "alias": [], "stufe": "moeglich", "laden": "Lidl (Frankreich)", "info": "laut Open Food Facts mit BY 718"}, {"name": "Edeka Herzstücke", "alias": ["Herzstücke"], "stufe": "moeglich", "laden": "Edeka", "info": "Skyr, laut Open Food Facts mit BY 718"}, {"name": "T.M.A. Handelsgesellschaft", "alias": ["T.M.A.", "T. M. A.", "TMA Handelsgesellschaft"], "stufe": "moeglich", "info": "Hersteller-Angabe auf vielen Müller-Handelsmarken, Zugehörigkeit nicht bestätigt"}], "ean_praefixe": [{"praefix": "4025500", "info": "Barcode-Präfix der Molkerei Alois Müller", "stufe": "sicher"}, {"praefix": "40255", "laenge": 8, "info": "Kurz-Barcode (EAN-8) der Molkerei Alois Müller", "stufe": "sicher"}, {"praefix": "4008452", "info": "Barcode-Präfix von Weihenstephan", "stufe": "sicher"}, {"praefix": "4067517", "info": "Barcode-Präfix von Landliebe", "stufe": "sicher"}], "eans": []};</script>
+<script>const VERSION = '1.1.0';
+const GRUND = {"stand": "2026-12-12", "hinweis": "Diese Datei ist die Grundliste der App. Einträge einfach ergänzen. sicher = gehört zu Müller, moeglich = wird u. a. von Müller hergestellt.", "molkereicodes": [{"code": "BY 718", "werk": "Molkerei Alois Müller, Aretsried", "stufe": "sicher"}, {"code": "BY 103", "werk": "Molkerei Weihenstephan, Freising", "stufe": "sicher"}, {"code": "SN 016", "werk": "Sachsenmilch, Leppersdorf", "stufe": "sicher"}], "marken": [{"name": "Müller", "alias": ["Molkerei Alois Müller", "Müllermilch", "Mueller", "Muller", "Müller Corner", "Joghurt mit der Ecke", "Froop", "Müllerlight"], "stufe": "sicher", "info": "Hauptmarke der Unternehmensgruppe Theo Müller"}, {"name": "Weihenstephan", "alias": ["Molkerei Weihenstephan"], "stufe": "sicher", "info": "Müller-Marke (Freising)"}, {"name": "Sachsenmilch", "alias": [], "stufe": "sicher", "info": "Müller-Marke (Leppersdorf)"}, {"name": "Käserei Loose", "alias": ["Loose"], "stufe": "sicher", "info": "Müller-Tochter (Leppersdorf)"}, {"name": "Landliebe", "alias": [], "stufe": "sicher", "info": "seit 2023 bei Müller (von FrieslandCampina)"}, {"name": "Südmilch", "alias": [], "stufe": "sicher", "info": "seit 2023 bei Müller (von FrieslandCampina)"}, {"name": "Elinas", "alias": [], "stufe": "sicher", "info": "von Müller übernommen (von Hochwald)"}, {"name": "Lünebest", "alias": ["Luenebest"], "stufe": "sicher", "info": "von Müller übernommen (von Hochwald)"}, {"name": "Homann", "alias": ["Homann Feinkost"], "stufe": "sicher", "info": "Feinkost-Sparte von Müller"}, {"name": "Nadler", "alias": [], "stufe": "sicher", "info": "Homann-Marke (Müller)"}, {"name": "Hamker", "alias": [], "stufe": "sicher", "info": "Homann-Marke (Müller)"}, {"name": "Almhof", "alias": [], "stufe": "sicher", "info": "Müller-Marke in den Niederlanden"}, {"name": "Biac", "alias": [], "stufe": "moeglich", "laden": "Aldi Süd / Aldi Nord", "info": "Probiotischer Drink, Joghurt"}, {"name": "Desira", "alias": [], "stufe": "moeglich", "laden": "Aldi Süd", "info": "Joghurt, Milchreis, Buttermilch-Dessert, Kefir"}, {"name": "Grazil", "alias": ["Sontner Grazil"], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Joghurt-Drink"}, {"name": "Gutes Land", "alias": [], "stufe": "moeglich", "laden": "Netto Marken-Discount", "info": "Frischkäse, Kefir, Milchdrink"}, {"name": "Gut & Günstig", "alias": ["Gut&Günstig", "Gut und Günstig"], "stufe": "moeglich", "laden": "Edeka", "info": "Buttermilch, Kefir"}, {"name": "Hofburger", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Gouda, Maasdamer"}, {"name": "ja!", "alias": [], "stufe": "moeglich", "laden": "REWE", "info": "Buttermilch"}, {"name": "K-Classic", "alias": ["K Classic", "KClassic"], "stufe": "moeglich", "laden": "Kaufland", "info": "Sahne-Milchreis, Joghurt"}, {"name": "Landfein", "alias": [], "stufe": "moeglich", "laden": "Norma", "info": "Buttermilch-Dessert, Joghurt"}, {"name": "Milbona", "alias": [], "stufe": "moeglich", "laden": "Lidl", "info": "Butter, Gouda, Joghurt, Milchreis"}, {"name": "Milfina", "alias": [], "stufe": "moeglich", "laden": "Aldi Süd", "info": "Butter"}, {"name": "Milsa+", "alias": ["Milsa"], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Joghurt"}, {"name": "Milsani", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "H-Milch, Joghurt, Milchreis, Buttermilch"}, {"name": "Sontner", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Joghurt"}, {"name": "Ursi", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Sahne-Milchreis, Pudding"}, {"name": "Lyttos", "alias": [], "stufe": "moeglich", "laden": "Aldi", "info": "Griechischer Joghurt, laut Open Food Facts mit BY 718"}, {"name": "Envia", "alias": [], "stufe": "moeglich", "laden": "Lidl (Frankreich)", "info": "laut Open Food Facts mit BY 718"}, {"name": "Edeka Herzstücke", "alias": ["Herzstücke"], "stufe": "moeglich", "laden": "Edeka", "info": "Skyr, laut Open Food Facts mit BY 718"}, {"name": "T.M.A. Handelsgesellschaft", "alias": ["T.M.A.", "T. M. A.", "TMA Handelsgesellschaft"], "stufe": "moeglich", "info": "Hersteller-Angabe auf vielen Müller-Handelsmarken, Zugehörigkeit nicht bestätigt"}], "ean_praefixe": [{"praefix": "4025500", "info": "Barcode-Präfix der Molkerei Alois Müller", "stufe": "sicher"}, {"praefix": "40255", "laenge": 8, "info": "Kurz-Barcode (EAN-8) der Molkerei Alois Müller", "stufe": "sicher"}, {"praefix": "4008452", "info": "Barcode-Präfix von Weihenstephan", "stufe": "sicher"}, {"praefix": "4067517", "info": "Barcode-Präfix von Landliebe", "stufe": "sicher"}], "eans": []};</script>
 <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
 <script>
 {
@@ -293,6 +308,33 @@ addEventListener('hashchange', () => geh(location.hash.slice(1)));
 function init() { $('#stand').textContent = 'Stand der Grundliste: ' + (grund.stand || 'unbekannt'); malListe(); malHist(); geh(location.hash.slice(1)) }
 init();
 fetch('daten.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j?.marken) { grund = j; init() } }).catch(() => {});
+/* Versionscheck */
+const cmpV = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0) } return 0 };
+$('#ver-ist').textContent = VERSION; $('#ver-fuss').textContent = 'notmymoney ' + VERSION;
+let neu = null;
+async function pruefeVersion(manuell) {
+  if (manuell) $('#ver-status').textContent = 'Suche…';
+  try {
+    const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+    const j = await r.json();
+    if (cmpV(j.version, VERSION) > 0) {
+      neu = j.version;
+      $('#ver-status').textContent = 'Neue Version ' + j.version + ' verfügbar' + (j.notiz ? ': ' + j.notiz : '.');
+      if (manuell || store.get('nm-skip') !== j.version) { $('#upd-t').textContent = 'Neue Version ' + j.version + ' ist da' + (j.notiz ? ': ' + j.notiz : '.'); $('#upd').hidden = false }
+    } else $('#ver-status').textContent = 'Du hast die neueste Version.';
+  } catch { if (manuell) $('#ver-status').textContent = 'Konnte nicht prüfen (offline oder Vorschau).' }
+}
+async function aktualisiere() {
+  $('#upd-ok').textContent = 'Lädt…';
+  try { const regs = await navigator.serviceWorker?.getRegistrations?.() || []; await Promise.all(regs.map(r => r.unregister())) } catch {}
+  try { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))) } catch {}
+  location.reload();
+}
+$('#upd-ok').addEventListener('click', aktualisiere);
+$('#upd-no').addEventListener('click', () => { if (neu) store.set('nm-skip', neu); $('#upd').hidden = true });
+$('#ver-check').addEventListener('click', () => pruefeVersion(true));
+pruefeVersion(false);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pruefeVersion(false) });
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !location.hostname.endsWith('claude.ai') && !location.hostname.includes('claudeusercontent')) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>
