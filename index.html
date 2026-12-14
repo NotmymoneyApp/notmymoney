@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>notmymoney</title>
-<meta name="claude:search" content="Ein Produktscanner fürs Handy: Barcode scannen oder Molkereicode eintippen, und die App warnt, wenn das Produkt von der Unternehmensgruppe Theo Müller stammen könnte. Rote, orange und grüne Ergebnis-Karten und eine erweiterbare Markenliste. Ähnlich wie ein Boykott- oder Herkunfts-Checker.">
+<meta name="claude:search" content="Ein Produktscanner fürs Handy: Barcode scannen oder Molkereicode eintippen, und die App warnt, wenn das Produkt einem Konzern gehört, dessen Eigentümer im Verdacht steht, Rechtsextreme zu unterstützen. Rote, orange und grüne Ergebnis-Karten und eine erweiterbare Markenliste. Ähnlich wie ein Boykott- oder Herkunfts-Checker.">
 <meta name="theme-color" content="#ff8fc7">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ff8fc7'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%231d1d24' stroke-width='6'/%3E%3Cpath d='M19 45 45 19' stroke='%231d1d24' stroke-width='6'/%3E%3C/svg%3E">
@@ -70,6 +70,14 @@ details{margin-top:22px;border-top:1px solid var(--soft)}summary{font-weight:500
 #mode{position:absolute;right:-4px;top:-6px;z-index:2;min-height:44px;width:44px;padding:0;background:rgba(255,255,255,.8);color:var(--dark);display:flex;align-items:center;justify-content:center}
 #mode svg{width:20px;height:20px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1 1 90px}.seg button[aria-checked=true]{background:var(--pink);color:var(--dark);font-weight:600}
+.aussage{margin:12px 0 0;padding:10px 12px;background:rgba(255,255,255,.55);font-size:14px}.aussage a{font-weight:600}
+.res .korr{background:none;padding:0;min-height:44px;text-decoration:underline;font-weight:400;color:inherit}
+a.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font-weight:500;text-decoration:none;clip-path:polygon(var(--cs) 0,100% 0,100% calc(100% - var(--cs)),calc(100% - var(--cs)) 100%,0 100%,0 var(--cs))}
+a.btn.pri{background:light-dark(var(--dark),var(--lila));color:light-dark(#fff,var(--dark))}
+#korr{position:fixed;inset:0;z-index:20;background:rgba(20,10,35,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+#korr[hidden]{display:none}
+#korr>div{background:var(--bg);color:var(--ink);width:100%;max-width:560px;padding:6px 18px 18px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
+#l-quellen a{color:var(--ink);font-weight:500}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>try{const t=localStorage.getItem('nm-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
@@ -103,7 +111,7 @@ details{margin-top:22px;border-top:1px solid var(--soft)}summary{font-weight:500
     <label for="a-wert">Name, Code oder Nummer</label><input id="a-wert" required autocomplete="off">
     <label for="a-info">Notiz (z. B. Laden, Produkt, Quelle)</label><input id="a-info" autocomplete="off">
     <label for="a-stufe">Einstufung</label>
-    <select id="a-stufe"><option value="sicher">Sicher Müller</option><option value="moeglich">Möglicherweise Müller</option></select>
+    <select id="a-stufe"><option value="sicher">Sicherer Treffer</option><option value="moeglich">Möglicher Treffer</option></select>
     <div class="row" style="margin-top:14px"><button class="pri">Hinzufügen</button></div>
     <p class="hint" id="amsg" role="status"></p>
   </form>
@@ -115,15 +123,26 @@ details{margin-top:22px;border-top:1px solid var(--soft)}summary{font-weight:500
   </details>
 </section>
 
+<section id="v-quellen" hidden>
+  <h3>Warum diese App?</h3>
+  <p id="aussage"></p>
+  <p class="hint">Die App bewertet nur, ob ein Produkt zu diesem Konzern gehört. Was du daraus machst, entscheidest du.</p>
+  <h3>Belege</h3>
+  <ul class="list" id="l-quellen"></ul>
+  <p class="hint">Fairerweise: Der Eigentümer bestreitet, persönlich oder über das Unternehmen an die AfD gespendet zu haben. Das steht auch in den Berichten oben.</p>
+  <h3>Fehler gefunden?</h3>
+  <p>Eine Marke ist falsch zugeordnet, ein Code fehlt oder eine Quelle stimmt nicht? Sag uns Bescheid, wir korrigieren das.</p>
+  <div class="row"><button type="button" class="pri" data-korr="">Korrektur melden</button></div>
+</section>
 <section id="v-info" hidden>
   <h3>So liest du das Ergebnis</h3>
   <ul class="list">
-    <li><span><b>Sicher Müller</b><small>Eigene Müller-Marke, Müller-Barcode oder Molkereicode eines Müller-Werks.</small></span><span class="tag sicher">rot</span></li>
-    <li><span><b>Möglicherweise Müller</b><small>Handelsmarke, die u. a. Müller herstellt. Viele Discounter-Marken kommen aus mehreren Molkereien. Schau aufs Oval: steht dort BY 718, BY 103 oder SN 016, ist es Müller.</small></span><span class="tag moeglich">orange</span></li>
-    <li><span><b>Kein Treffer</b><small>Nichts auf der Liste. Das heißt nicht sicher Müller-frei, nur dass nichts bekannt ist.</small></span><span class="tag nein">grün</span></li>
+    <li><span><b>Sicherer Treffer</b><small>Eigene Marke des Konzerns, Barcode des Konzerns oder Molkereicode eines seiner Werke.</small></span><span class="tag sicher">rot</span></li>
+    <li><span><b>Möglicher Treffer</b><small>Handelsmarke, die u. a. in Werken des Konzerns hergestellt wird. Viele Discounter-Marken kommen aus mehreren Molkereien. Schau aufs Oval: steht dort BY 718, BY 103 oder SN 016, ist es ein sicherer Treffer.</small></span><span class="tag moeglich">orange</span></li>
+    <li><span><b>Kein Treffer</b><small>Nichts auf der Liste. Das heißt nicht sicher unbedenklich, nur dass nichts bekannt ist.</small></span><span class="tag nein">grün</span></li>
   </ul>
   <h3>Woher die Daten kommen</h3>
-  <p>Die Grundliste enthält bekannte Müller-Marken (Weihenstephan, Sachsenmilch, Landliebe, Homann u. a.) und Handelsmarken, die u. a. von Müller hergestellt werden. Produktdaten zu Barcodes kommen live von <a href="https://world.openfoodfacts.org">Open Food Facts</a>, einer freien Datenbank, in die jeder Produkte eintragen kann.</p>
+  <p>Die Grundliste enthält die eigenen Marken des Konzerns (Weihenstephan, Sachsenmilch, Landliebe, Homann u. a.) und Handelsmarken, die u. a. in seinen Werken hergestellt werden. Belege zum Hintergrund stehen unter „Quellen“. Produktdaten zu Barcodes kommen live von <a href="https://world.openfoodfacts.org">Open Food Facts</a>, einer freien Datenbank, in die jeder Produkte eintragen kann.</p>
   <p class="hint" id="stand"></p>
   <h3>Darstellung</h3>
   <div class="seg" role="radiogroup" aria-label="Darstellung"><button type="button" role="radio" data-t="light">Hell</button><button type="button" role="radio" data-t="dark">Dunkel</button><button type="button" role="radio" data-t="">Auto</button></div>
@@ -133,10 +152,18 @@ details{margin-top:22px;border-top:1px solid var(--soft)}summary{font-weight:500
 </section>
 <p class="ver" id="ver-fuss"></p>
 </main>
-<nav><button type="button" data-v="scan" aria-current="page">Prüfen</button><button type="button" data-v="liste">Liste</button><button type="button" data-v="info">Infos</button></nav>
+<div id="korr" hidden role="dialog" aria-modal="true" aria-labelledby="korr-h"><div>
+  <h3 id="korr-h">Korrektur melden</h3>
+  <p class="hint">Die Meldung wird als öffentliches Ticket auf GitHub angelegt. Dafür brauchst du ein GitHub-Konto, gern ein anonymes. Schreib keine persönlichen Daten hinein.</p>
+  <label for="korr-t">Was ist falsch?</label>
+  <textarea id="korr-t" spellcheck="true"></textarea>
+  <div class="row" style="margin-top:10px"><a class="btn pri" id="korr-go" href="#" target="_blank" rel="noopener">Auf GitHub melden</a><button type="button" id="korr-copy">Text kopieren</button><button type="button" id="korr-x">Abbrechen</button></div>
+  <p class="hint" id="korr-msg"></p>
+</div></div>
+<nav><button type="button" data-v="scan" aria-current="page">Prüfen</button><button type="button" data-v="liste">Liste</button><button type="button" data-v="quellen">Quellen</button><button type="button" data-v="info">Infos</button></nav>
 
-<script>const VERSION = '1.4.1';
-const GRUND = {"stand": "2026-12-12", "hinweis": "Diese Datei ist die Grundliste der App. Einträge einfach ergänzen. sicher = gehört zu Müller, moeglich = wird u. a. von Müller hergestellt.", "molkereicodes": [{"code": "BY 718", "werk": "Molkerei Alois Müller, Aretsried", "stufe": "sicher"}, {"code": "BY 103", "werk": "Molkerei Weihenstephan, Freising", "stufe": "sicher"}, {"code": "SN 016", "werk": "Sachsenmilch, Leppersdorf", "stufe": "sicher"}], "marken": [{"name": "Müller", "alias": ["Molkerei Alois Müller", "Müllermilch", "Mueller", "Muller", "Müller Corner", "Joghurt mit der Ecke", "Froop", "Müllerlight"], "stufe": "sicher", "info": "Hauptmarke der Unternehmensgruppe Theo Müller"}, {"name": "Weihenstephan", "alias": ["Molkerei Weihenstephan"], "stufe": "sicher", "info": "Müller-Marke (Freising)"}, {"name": "Sachsenmilch", "alias": [], "stufe": "sicher", "info": "Müller-Marke (Leppersdorf)"}, {"name": "Käserei Loose", "alias": ["Loose"], "stufe": "sicher", "info": "Müller-Tochter (Leppersdorf)"}, {"name": "Landliebe", "alias": [], "stufe": "sicher", "info": "seit 2023 bei Müller (von FrieslandCampina)"}, {"name": "Südmilch", "alias": [], "stufe": "sicher", "info": "seit 2023 bei Müller (von FrieslandCampina)"}, {"name": "Elinas", "alias": [], "stufe": "sicher", "info": "von Müller übernommen (von Hochwald)"}, {"name": "Lünebest", "alias": ["Luenebest"], "stufe": "sicher", "info": "von Müller übernommen (von Hochwald)"}, {"name": "Homann", "alias": ["Homann Feinkost"], "stufe": "sicher", "info": "Feinkost-Sparte von Müller"}, {"name": "Nadler", "alias": [], "stufe": "sicher", "info": "Homann-Marke (Müller)"}, {"name": "Hamker", "alias": [], "stufe": "sicher", "info": "Homann-Marke (Müller)"}, {"name": "Almhof", "alias": [], "stufe": "sicher", "info": "Müller-Marke in den Niederlanden"}, {"name": "Biac", "alias": [], "stufe": "moeglich", "laden": "Aldi Süd / Aldi Nord", "info": "Probiotischer Drink, Joghurt"}, {"name": "Desira", "alias": [], "stufe": "moeglich", "laden": "Aldi Süd", "info": "Joghurt, Milchreis, Buttermilch-Dessert, Kefir"}, {"name": "Grazil", "alias": ["Sontner Grazil"], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Joghurt-Drink"}, {"name": "Gutes Land", "alias": [], "stufe": "moeglich", "laden": "Netto Marken-Discount", "info": "Frischkäse, Kefir, Milchdrink"}, {"name": "Gut & Günstig", "alias": ["Gut&Günstig", "Gut und Günstig"], "stufe": "moeglich", "laden": "Edeka", "info": "Buttermilch, Kefir"}, {"name": "Hofburger", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Gouda, Maasdamer"}, {"name": "ja!", "alias": [], "stufe": "moeglich", "laden": "REWE", "info": "Buttermilch"}, {"name": "K-Classic", "alias": ["K Classic", "KClassic"], "stufe": "moeglich", "laden": "Kaufland", "info": "Sahne-Milchreis, Joghurt"}, {"name": "Landfein", "alias": [], "stufe": "moeglich", "laden": "Norma", "info": "Buttermilch-Dessert, Joghurt"}, {"name": "Milbona", "alias": [], "stufe": "moeglich", "laden": "Lidl", "info": "Butter, Gouda, Joghurt, Milchreis"}, {"name": "Milfina", "alias": [], "stufe": "moeglich", "laden": "Aldi Süd", "info": "Butter"}, {"name": "Milsa+", "alias": ["Milsa"], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Joghurt"}, {"name": "Milsani", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "H-Milch, Joghurt, Milchreis, Buttermilch"}, {"name": "Sontner", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Joghurt"}, {"name": "Ursi", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Sahne-Milchreis, Pudding"}, {"name": "Lyttos", "alias": [], "stufe": "moeglich", "laden": "Aldi", "info": "Griechischer Joghurt, laut Open Food Facts mit BY 718"}, {"name": "Envia", "alias": [], "stufe": "moeglich", "laden": "Lidl (Frankreich)", "info": "laut Open Food Facts mit BY 718"}, {"name": "Edeka Herzstücke", "alias": ["Herzstücke"], "stufe": "moeglich", "laden": "Edeka", "info": "Skyr, laut Open Food Facts mit BY 718"}, {"name": "T.M.A. Handelsgesellschaft", "alias": ["T.M.A.", "T. M. A.", "TMA Handelsgesellschaft"], "stufe": "moeglich", "info": "Hersteller-Angabe auf vielen Müller-Handelsmarken, Zugehörigkeit nicht bestätigt"}], "ean_praefixe": [{"praefix": "4025500", "info": "Barcode-Präfix der Molkerei Alois Müller", "stufe": "sicher"}, {"praefix": "40255", "laenge": 8, "info": "Kurz-Barcode (EAN-8) der Molkerei Alois Müller", "stufe": "sicher"}, {"praefix": "4008452", "info": "Barcode-Präfix von Weihenstephan", "stufe": "sicher"}, {"praefix": "4067517", "info": "Barcode-Präfix von Landliebe", "stufe": "sicher"}], "eans": []};</script>
+<script>const VERSION = '1.5.0';
+const GRUND = {"stand": "2026-12-12", "hinweis": "Diese Datei ist die Grundliste der App. Einträge einfach ergänzen. sicher = gehört zum Konzern, moeglich = wird u. a. in Werken des Konzerns hergestellt.", "molkereicodes": [{"code": "BY 718", "werk": "Werk Aretsried (Bayern)", "stufe": "sicher"}, {"code": "BY 103", "werk": "Werk Freising (Weihenstephan)", "stufe": "sicher"}, {"code": "SN 016", "werk": "Werk Leppersdorf (Sachsen)", "stufe": "sicher"}], "marken": [{"name": "Hauptmarke des Konzerns", "alias": ["Müller", "Molkerei Alois Müller", "Müllermilch", "Mueller", "Muller", "Müller Corner", "Joghurt mit der Ecke", "Froop", "Müllerlight"], "stufe": "sicher", "info": "Milchreis, Joghurt mit der Ecke, Froop u. a."}, {"name": "Weihenstephan", "alias": ["Molkerei Weihenstephan"], "stufe": "sicher", "info": "Marke des Konzerns (Freising)"}, {"name": "Sachsenmilch", "alias": [], "stufe": "sicher", "info": "Marke des Konzerns (Leppersdorf)"}, {"name": "Käserei Loose", "alias": ["Loose"], "stufe": "sicher", "info": "Tochterfirma des Konzerns (Leppersdorf)"}, {"name": "Landliebe", "alias": [], "stufe": "sicher", "info": "seit 2023 beim Konzern (von FrieslandCampina)"}, {"name": "Südmilch", "alias": [], "stufe": "sicher", "info": "seit 2023 beim Konzern (von FrieslandCampina)"}, {"name": "Elinas", "alias": [], "stufe": "sicher", "info": "vom Konzern übernommen (von Hochwald)"}, {"name": "Lünebest", "alias": ["Luenebest"], "stufe": "sicher", "info": "vom Konzern übernommen (von Hochwald)"}, {"name": "Homann", "alias": ["Homann Feinkost"], "stufe": "sicher", "info": "Feinkost-Sparte des Konzerns"}, {"name": "Nadler", "alias": [], "stufe": "sicher", "info": "Homann-Marke"}, {"name": "Hamker", "alias": [], "stufe": "sicher", "info": "Homann-Marke"}, {"name": "Almhof", "alias": [], "stufe": "sicher", "info": "Marke des Konzerns in den Niederlanden"}, {"name": "Biac", "alias": [], "stufe": "moeglich", "laden": "Aldi Süd / Aldi Nord", "info": "Probiotischer Drink, Joghurt"}, {"name": "Desira", "alias": [], "stufe": "moeglich", "laden": "Aldi Süd", "info": "Joghurt, Milchreis, Buttermilch-Dessert, Kefir"}, {"name": "Grazil", "alias": ["Sontner Grazil"], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Joghurt-Drink"}, {"name": "Gutes Land", "alias": [], "stufe": "moeglich", "laden": "Netto Marken-Discount", "info": "Frischkäse, Kefir, Milchdrink"}, {"name": "Gut & Günstig", "alias": ["Gut&Günstig", "Gut und Günstig"], "stufe": "moeglich", "laden": "Edeka", "info": "Buttermilch, Kefir"}, {"name": "Hofburger", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Gouda, Maasdamer"}, {"name": "ja!", "alias": [], "stufe": "moeglich", "laden": "REWE", "info": "Buttermilch"}, {"name": "K-Classic", "alias": ["K Classic", "KClassic"], "stufe": "moeglich", "laden": "Kaufland", "info": "Sahne-Milchreis, Joghurt"}, {"name": "Landfein", "alias": [], "stufe": "moeglich", "laden": "Norma", "info": "Buttermilch-Dessert, Joghurt"}, {"name": "Milbona", "alias": [], "stufe": "moeglich", "laden": "Lidl", "info": "Butter, Gouda, Joghurt, Milchreis"}, {"name": "Milfina", "alias": [], "stufe": "moeglich", "laden": "Aldi Süd", "info": "Butter"}, {"name": "Milsa+", "alias": ["Milsa"], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Joghurt"}, {"name": "Milsani", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "H-Milch, Joghurt, Milchreis, Buttermilch"}, {"name": "Sontner", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Joghurt"}, {"name": "Ursi", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Sahne-Milchreis, Pudding"}, {"name": "Lyttos", "alias": [], "stufe": "moeglich", "laden": "Aldi", "info": "Griechischer Joghurt, laut Open Food Facts mit BY 718"}, {"name": "Envia", "alias": [], "stufe": "moeglich", "laden": "Lidl (Frankreich)", "info": "laut Open Food Facts mit BY 718"}, {"name": "Edeka Herzstücke", "alias": ["Herzstücke"], "stufe": "moeglich", "laden": "Edeka", "info": "Skyr, laut Open Food Facts mit BY 718"}, {"name": "T.M.A. Handelsgesellschaft", "alias": ["T.M.A.", "T. M. A.", "TMA Handelsgesellschaft"], "stufe": "moeglich", "info": "Hersteller-Angabe auf vielen Handelsmarken aus Werken des Konzerns, Zugehörigkeit nicht bestätigt"}], "ean_praefixe": [{"praefix": "4025500", "info": "Barcode-Präfix des Konzerns (Werk Aretsried)", "stufe": "sicher"}, {"praefix": "40255", "laenge": 8, "info": "Kurz-Barcode (EAN-8) des Konzerns (Werk Aretsried)", "stufe": "sicher"}, {"praefix": "4008452", "info": "Barcode-Präfix von Weihenstephan", "stufe": "sicher"}, {"praefix": "4067517", "info": "Barcode-Präfix von Landliebe", "stufe": "sicher"}], "eans": []};</script>
 <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
 <script>
 {
@@ -187,16 +214,18 @@ function findeEan(e) {
   return p && { stufe: p.stufe, grund: p.info };
 }
 
-const TITEL = { sicher: 'Sicher Müller', moeglich: 'Möglicherweise Müller', nein: 'Kein Treffer', unbek: 'Produkt unbekannt' };
+const TITEL = { sicher: 'Sicherer Treffer', moeglich: 'Möglicher Treffer', nein: 'Kein Treffer', unbek: 'Produkt unbekannt' };
 function zeige(r) {
   const gruende = r.gruende.map(g => '<li>' + esc(g) + '</li>').join('');
   let txt = r.text || '';
-  if (r.stufe === 'moeglich') txt = 'Diese Marke wird auch von Müller hergestellt. Schau aufs Oval: BY 718, BY 103 oder SN 016 heißt Müller.';
+  if (r.stufe === 'moeglich') txt = 'Diese Marke wird auch in Werken des Konzerns hergestellt. Schau aufs Oval: BY 718, BY 103 oder SN 016 heißt sicherer Treffer.';
   if (r.stufe === 'nein') txt = txt || 'Nichts auf der Liste gefunden. Prüf zur Sicherheit noch das Oval.';
   $('#out').innerHTML = `<div class="res ${r.stufe}" role="status"><h2>${TITEL[r.stufe]}</h2>
     ${r.name ? `<p><b>${esc(r.name)}</b>${r.marke ? ' · ' + esc(r.marke) : ''}</p>` : ''}
     ${txt ? `<p>${esc(txt)}</p>` : ''}${gruende ? `<ul>${gruende}</ul>` : ''}
-    ${r.ean ? `<div class="row"><button type="button" data-merk="${esc(r.ean)}">Barcode als Müller merken</button>${r.off ? `<a style="color:inherit;align-self:center" href="https://world.openfoodfacts.org/product/${esc(r.ean)}">Bei Open Food Facts</a>` : ''}</div>` : ''}</div>`;
+    ${r.stufe === 'sicher' || r.stufe === 'moeglich' ? `<p class="aussage">${esc(r.stufe === 'sicher' ? AUSSAGE : AUSSAGE.replace(/^Gehört/, 'Gehört möglicherweise'))} <a href="#quellen">Quellen</a></p>` : ''}
+    ${r.ean ? `<div class="row"><button type="button" data-merk="${esc(r.ean)}">Barcode als Treffer merken</button>${r.off ? `<a style="color:inherit;align-self:center" href="https://world.openfoodfacts.org/product/${esc(r.ean)}">Bei Open Food Facts</a>` : ''}</div>` : ''}
+    ${r.stufe !== 'unbek' || r.ean ? `<button type="button" class="korr" data-korr="${esc('Ergebnis „' + TITEL[r.stufe] + '“ für ' + (r.ean ? 'Barcode ' + r.ean : r.label || r.name || '') + (r.name && r.ean ? ' (' + r.name + ')' : '') + ' ist falsch, weil: ')}">Ergebnis falsch? Korrektur melden</button>` : ''}</div>`;
   $('#out').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 function bewerte(gruende) {
@@ -219,7 +248,7 @@ async function pruefeEan(ean) {
   } catch { }
   if (p) {
     const codes = [...new Set([...(p.emb_codes_tags || []), ...String(p.emb_codes || '').split(',')].map(normCode).filter(Boolean))];
-    for (const c of codes) { const h = findeCode(c); if (h) g.push({ s: h.stufe || 'sicher', t: `Molkereicode ${h.code}: ${h.werk || 'Müller-Werk'}` }) }
+    for (const c of codes) { const h = findeCode(c); if (h) g.push({ s: h.stufe || 'sicher', t: `Molkereicode ${h.code}: ${h.werk || 'Werk des Konzerns'}` }) }
     for (const m of findeMarke([p.brands, p.owner, p.manufacturing_places].join(','))) g.push({ s: m.stufe, t: `Marke ${m.name}${m.laden ? ' (' + m.laden + ')' : ''}${m.info ? ': ' + m.info : ''}` });
     const st = bewerte(g);
     const extra = codes.length ? 'Molkereicode laut Datenbank: ' + codes.join(', ') + '.' : 'Kein Molkereicode in der Datenbank. Tipp den Code aus dem Oval unten ein.';
@@ -237,8 +266,8 @@ function pruefeCode(c) {
   const n = normCode(c);
   if (!n) { zeige({ stufe: 'unbek', label: c, gruende: [], text: 'Das sieht nicht nach einem Molkereicode aus. Tipp ab, was im Oval steht, z. B. DE BY 718 EG oder AT 50151 EU.' }); return }
   const h = findeCode(n);
-  zeige(h ? { stufe: h.stufe || 'sicher', label: n, name: 'Molkereicode ' + n, gruende: [h.werk || 'Müller-Werk'] }
-          : { stufe: 'nein', label: n, name: 'Molkereicode ' + n, gruende: [], text: 'Dieser Code gehört zu keinem bekannten Müller-Werk' + (landVon(n) ? '. Herkunftsland: ' + landVon(n) + '.' : '.') });
+  zeige(h ? { stufe: h.stufe || 'sicher', label: n, name: 'Molkereicode ' + n, gruende: [h.werk || 'Werk des Konzerns'] }
+          : { stufe: 'nein', label: n, name: 'Molkereicode ' + n, gruende: [], text: 'Dieser Code gehört zu keinem bekannten Werk des Konzerns' + (landVon(n) ? '. Herkunftsland: ' + landVon(n) + '.' : '.') });
 }
 function pruefeMarke(t) {
   if (!t.trim()) return;
@@ -350,8 +379,31 @@ $('#imp').addEventListener('click', () => {
   catch { $('#jmsg').textContent = 'Der Text ist kein gültiges Listenformat.' }
 });
 
+/* Aussage, Quellen, Korrektur */
+const AUSSAGE = 'Gehört einem Konzern, dessen Eigentümer im Verdacht steht, rechtsextreme Feinde unserer freiheitlichen demokratischen Grundordnung zu finanzieren.';
+const QUELLEN = [
+  { t: 'Gericht: Kampagnenorganisation darf den Eigentümer als AfD-Unterstützer bezeichnen', q: 'taz', u: 'https://taz.de/Umgang-mit-rechtsradikaler-Partei/!6153650/' },
+  { t: 'Überblick zu den Verbindungen des Eigentümers zur AfD', q: 'Campact', u: 'https://www.campact.de/rechtsextremismus/theo-mueller-muellermlich-afd/' },
+  { t: 'Treffen mit der AfD-Vorsitzenden, die er „Freundin“ nennt', q: 'Heidelberg24 / dpa', u: 'https://www.heidelberg24.de/politik-und-wirtschaft/treffen-alice-weidel-freundin-kontakt-afd-theo-mueller-muellermilch-zr-92812125.html' },
+  { t: 'Forderung nach einer Koalition von CDU und AfD', q: 'leinetal24 / dpa', u: 'https://www.leinetal24.de/welt/molkerei-unternehmer-mueller-fordert-merz-zu-schwarz-blau-auf-zr-94488950.html' },
+  { t: 'Treffen mit AfD-Ministerpräsident Ulrich Siegmund in Magdeburg', q: 't-online', u: 'https://www.t-online.de/nachrichten/deutschland/innenpolitik/id_101575156/sachsen-anhalt-ulrich-siegmund-trifft-theo-mueller-werk-schliesst-dennoch.html' },
+  { t: 'Produktdaten, Marken und Molkereicodes zu Barcodes', q: 'Open Food Facts', u: 'https://world.openfoodfacts.org' }
+];
+$('#aussage').textContent = AUSSAGE.replace(/^Gehört/, 'Die Produkte auf unserer Liste gehören');
+$('#l-quellen').innerHTML = QUELLEN.map(x => `<li><span><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><small>${esc(x.q)}</small></span></li>`).join('');
+const ISSUE = 'https://github.com/NotmymoneyApp/notmymoney/issues/new';
+function korrLink() { const t = $('#korr-t').value.trim(); $('#korr-go').href = ISSUE + '?title=' + encodeURIComponent('Korrektur: ' + (t.split('\n')[0].slice(0, 60) || 'Hinweis')) + '&body=' + encodeURIComponent(t + '\n\n(App-Version ' + VERSION + ')') }
+function oeffneKorr(vorlage) { $('#korr-t').value = vorlage || ''; $('#korr-msg').textContent = ''; korrLink(); $('#korr').hidden = false; $('#korr-t').focus() }
+document.addEventListener('click', e => { const b = e.target.closest('[data-korr]'); if (b) oeffneKorr(b.dataset.korr) });
+$('#korr-t').addEventListener('input', korrLink);
+$('#korr-x').addEventListener('click', () => $('#korr').hidden = true);
+$('#korr').addEventListener('click', e => { if (e.target.id === 'korr') $('#korr').hidden = true });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#korr').hidden = true });
+$('#korr-go').addEventListener('click', () => setTimeout(() => $('#korr').hidden = true, 300));
+$('#korr-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#korr-t').value); $('#korr-msg').textContent = 'Kopiert.' } catch { $('#korr-t').select(); $('#korr-msg').textContent = 'Text ist markiert, bitte selbst kopieren.' } });
+
 /* Navigation */
-const views = ['scan', 'liste', 'info'];
+const views = ['scan', 'liste', 'quellen', 'info'];
 function geh(v) { if (!views.includes(v)) v = 'scan'; views.forEach(x => $('#v-' + x).hidden = x !== v); document.querySelectorAll('nav button').forEach(b => b.toggleAttribute('aria-current', b.dataset.v === v)); if (v !== 'scan') stoppe() }
 document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { geh(b.dataset.v); if (location.hash !== '#' + b.dataset.v) history.replaceState(null, '', '#' + b.dataset.v) } });
 addEventListener('hashchange', () => geh(location.hash.slice(1)));

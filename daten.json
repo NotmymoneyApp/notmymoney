@@ -1,27 +1,28 @@
 {
   "stand": "2026-12-12",
-  "hinweis": "Diese Datei ist die Grundliste der App. Einträge einfach ergänzen. sicher = gehört zu Müller, moeglich = wird u. a. von Müller hergestellt.",
+  "hinweis": "Diese Datei ist die Grundliste der App. Einträge einfach ergänzen. sicher = gehört zum Konzern, moeglich = wird u. a. in Werken des Konzerns hergestellt.",
   "molkereicodes": [
     {
       "code": "BY 718",
-      "werk": "Molkerei Alois Müller, Aretsried",
+      "werk": "Werk Aretsried (Bayern)",
       "stufe": "sicher"
     },
     {
       "code": "BY 103",
-      "werk": "Molkerei Weihenstephan, Freising",
+      "werk": "Werk Freising (Weihenstephan)",
       "stufe": "sicher"
     },
     {
       "code": "SN 016",
-      "werk": "Sachsenmilch, Leppersdorf",
+      "werk": "Werk Leppersdorf (Sachsen)",
       "stufe": "sicher"
     }
   ],
   "marken": [
     {
-      "name": "Müller",
+      "name": "Hauptmarke des Konzerns",
       "alias": [
+        "Müller",
         "Molkerei Alois Müller",
         "Müllermilch",
         "Mueller",
@@ -32,7 +33,7 @@
         "Müllerlight"
       ],
       "stufe": "sicher",
-      "info": "Hauptmarke der Unternehmensgruppe Theo Müller"
+      "info": "Milchreis, Joghurt mit der Ecke, Froop u. a."
     },
     {
       "name": "Weihenstephan",
@@ -40,13 +41,13 @@
         "Molkerei Weihenstephan"
       ],
       "stufe": "sicher",
-      "info": "Müller-Marke (Freising)"
+      "info": "Marke des Konzerns (Freising)"
     },
     {
       "name": "Sachsenmilch",
       "alias": [],
       "stufe": "sicher",
-      "info": "Müller-Marke (Leppersdorf)"
+      "info": "Marke des Konzerns (Leppersdorf)"
     },
     {
       "name": "Käserei Loose",
@@ -54,25 +55,25 @@
         "Loose"
       ],
       "stufe": "sicher",
-      "info": "Müller-Tochter (Leppersdorf)"
+      "info": "Tochterfirma des Konzerns (Leppersdorf)"
     },
     {
       "name": "Landliebe",
       "alias": [],
       "stufe": "sicher",
-      "info": "seit 2023 bei Müller (von FrieslandCampina)"
+      "info": "seit 2023 beim Konzern (von FrieslandCampina)"
     },
     {
       "name": "Südmilch",
       "alias": [],
       "stufe": "sicher",
-      "info": "seit 2023 bei Müller (von FrieslandCampina)"
+      "info": "seit 2023 beim Konzern (von FrieslandCampina)"
     },
     {
       "name": "Elinas",
       "alias": [],
       "stufe": "sicher",
-      "info": "von Müller übernommen (von Hochwald)"
+      "info": "vom Konzern übernommen (von Hochwald)"
     },
     {
       "name": "Lünebest",
@@ -80,7 +81,7 @@
         "Luenebest"
       ],
       "stufe": "sicher",
-      "info": "von Müller übernommen (von Hochwald)"
+      "info": "vom Konzern übernommen (von Hochwald)"
     },
     {
       "name": "Homann",
@@ -88,25 +89,25 @@
         "Homann Feinkost"
       ],
       "stufe": "sicher",
-      "info": "Feinkost-Sparte von Müller"
+      "info": "Feinkost-Sparte des Konzerns"
     },
     {
       "name": "Nadler",
       "alias": [],
       "stufe": "sicher",
-      "info": "Homann-Marke (Müller)"
+      "info": "Homann-Marke"
     },
     {
       "name": "Hamker",
       "alias": [],
       "stufe": "sicher",
-      "info": "Homann-Marke (Müller)"
+      "info": "Homann-Marke"
     },
     {
       "name": "Almhof",
       "alias": [],
       "stufe": "sicher",
-      "info": "Müller-Marke in den Niederlanden"
+      "info": "Marke des Konzerns in den Niederlanden"
     },
     {
       "name": "Biac",
@@ -254,19 +255,19 @@
         "TMA Handelsgesellschaft"
       ],
       "stufe": "moeglich",
-      "info": "Hersteller-Angabe auf vielen Müller-Handelsmarken, Zugehörigkeit nicht bestätigt"
+      "info": "Hersteller-Angabe auf vielen Handelsmarken aus Werken des Konzerns, Zugehörigkeit nicht bestätigt"
     }
   ],
   "ean_praefixe": [
     {
       "praefix": "4025500",
-      "info": "Barcode-Präfix der Molkerei Alois Müller",
+      "info": "Barcode-Präfix des Konzerns (Werk Aretsried)",
       "stufe": "sicher"
     },
     {
       "praefix": "40255",
       "laenge": 8,
-      "info": "Kurz-Barcode (EAN-8) der Molkerei Alois Müller",
+      "info": "Kurz-Barcode (EAN-8) des Konzerns (Werk Aretsried)",
       "stufe": "sicher"
     },
     {
