@@ -5,64 +5,77 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>notmymoney</title>
 <meta name="claude:search" content="Ein Produktscanner fürs Handy: Barcode scannen oder Molkereicode eintippen, und die App warnt, wenn das Produkt von der Unternehmensgruppe Theo Müller stammen könnte. Rote, orange und grüne Ergebnis-Karten und eine erweiterbare Markenliste. Ähnlich wie ein Boykott- oder Herkunfts-Checker.">
-<meta name="theme-color" content="#f7d4dc">
+<meta name="theme-color" content="#ff8fc7">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f7d4dc'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%231d1d24' stroke-width='6'/%3E%3Cpath d='M19 45 45 19' stroke='%231d1d24' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ff8fc7'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%231d1d24' stroke-width='6'/%3E%3Cpath d='M19 45 45 19' stroke='%231d1d24' stroke-width='6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<style>:root{color-scheme:light dark;--bg:light-dark(#faf8f5,#17171c);--ink:light-dark(#1d1d24,#ecebf0);--mut:light-dark(#686673,#a7a5b2);--line:light-dark(#1d1d24,#ecebf0);--soft:light-dark(#dcd8d0,#34343d);--card:light-dark(#ffffff,#202027);--rosa:light-dark(#f7d4dc,#4a2f38);--lila:light-dark(#dcd5f3,#363050);--red:#f4b9b9;--ora:#f8dca6;--grn:#bfe3cc;--blue:light-dark(#cfe2f3,#263646)}
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff7fb,#1d1628);--ink:light-dark(#22163a,#fbf3ff);--mut:light-dark(#6f5f86,#c3b4d8);--fine:light-dark(#22163a,#fbf3ff);--soft:light-dark(#f0d9e8,#3b2e50);--card:light-dark(#ffffff,#2a2039);--pink:#ff8fc7;--lila:#c9b6ff;--red:#ff7a88;--ora:#ffd166;--grn:#8ee6c0;--blue:#9ad8ff;--dark:#22163a;--cut:14px;--cs:8px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
-header{background:var(--rosa);padding:26px 16px 22px;border-bottom:1px solid var(--line)}
-header div{max-width:640px;margin:auto}
-h1{font-size:40px;line-height:1.05;margin:0;font-weight:600;letter-spacing:-1px}
-header p{margin:8px 0 0;font-size:16px;color:var(--ink);opacity:.8}
-main{max-width:640px;margin:auto;padding:20px 16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Sora,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+b,strong{font-weight:600}
+.cut{clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+header{background:var(--pink);color:var(--dark);padding:26px 16px 46px;position:relative;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 72%,0 100%)}
+header::before{content:"";position:absolute;right:-20px;top:0;width:125px;height:100%;background:var(--ora);clip-path:polygon(38% 0,100% 0,100% 100%,0 100%)}
+header::after{content:"";position:absolute;right:66px;top:0;width:46px;height:100%;background:var(--lila);clip-path:polygon(60% 0,100% 0,40% 100%,0 100%)}
+header div{max-width:640px;margin:auto;position:relative;z-index:1;padding-right:120px}
+h1{font-size:40px;line-height:1;margin:0;font-weight:600;letter-spacing:-1.5px}
+header p{margin:10px 0 0;font-size:15px;font-weight:400;max-width:22em}
+main{max-width:640px;margin:-10px auto 0;padding:0 16px 20px}
 section[hidden]{display:none}
 button,input,select{font:inherit;font-size:16px}
-button{min-height:46px;border-radius:2px;border:1px solid var(--line);padding:0 18px;font-weight:500;cursor:pointer;background:var(--card);color:var(--ink)}
-button:hover{background:var(--soft)}
-button.pri{background:var(--lila)}
-button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-input,select{width:100%;min-height:46px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
-label{display:block;font-weight:500;font-size:14px;letter-spacing:.2px;margin:18px 0 6px;color:var(--mut)}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>input{flex:1 1 160px}
-#scan{width:100%;min-height:120px;font-size:24px;font-weight:500;background:var(--blue);border-radius:2px;display:flex;align-items:center;justify-content:center;gap:14px}
-#scan:hover{filter:brightness(.97)}
-#cam{position:relative;overflow:hidden;background:#000;margin-top:12px;aspect-ratio:4/3;border:1px solid var(--line)}
+button{min-height:46px;border:0;padding:0 20px;font-weight:500;cursor:pointer;background:var(--soft);color:var(--ink);clip-path:polygon(var(--cs) 0,100% 0,100% calc(100% - var(--cs)),calc(100% - var(--cs)) 100%,0 100%,0 var(--cs));transition:filter .15s,transform .15s}
+button:hover{filter:brightness(1.05)}button:active{transform:translateY(1px)}
+button.pri{background:light-dark(var(--dark),var(--lila));color:light-dark(#fff,var(--dark))}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+input,select{width:100%;min-height:46px;border:0;border-bottom:1.5px solid var(--fine);border-radius:0;background:var(--card);color:var(--ink);padding:0 12px}
+input:focus{border-bottom-color:var(--pink);outline:0;box-shadow:inset 0 -2px 0 var(--pink)}
+label{display:block;font-weight:500;font-size:13px;letter-spacing:.4px;margin:22px 0 6px;color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>input{flex:1 1 160px}
+#scan{width:100%;min-height:128px;font-size:24px;font-weight:500;letter-spacing:-.4px;background:var(--blue);color:var(--dark);--cs:22px;display:flex;align-items:center;justify-content:center;gap:14px;background-image:linear-gradient(115deg,transparent 62%,rgba(255,255,255,.45) 62% 70%,transparent 70%)}
+#cam{position:relative;overflow:hidden;background:#000;margin-top:12px;aspect-ratio:4/3;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
 #cam video{width:100%;height:100%;object-fit:cover;display:block}
-#cam i{position:absolute;left:10%;right:10%;top:50%;height:2px;background:#f4b9b9}
-#cam button{position:absolute;right:10px;top:10px}
-.res{padding:18px 18px 20px;margin-top:16px;color:#1d1d24;border:1px solid var(--line);border-left-width:6px}
-.res h2{margin:0;font-size:28px;line-height:1.1;font-weight:600;letter-spacing:-.5px}
+#cam i{position:absolute;left:10%;right:10%;top:50%;height:2px;background:var(--pink);box-shadow:0 0 10px var(--pink)}
+#cam button{position:absolute;right:10px;top:10px;background:#fff;color:var(--dark)}
+.res{padding:20px 20px 22px;margin-top:16px;color:var(--dark);position:relative;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
+.res::after{content:"";position:absolute;right:0;top:0;width:26px;height:26px;background:rgba(255,255,255,.55);clip-path:polygon(0 0,100% 100%,0 100%)}
+.res h2{margin:0;font-size:28px;line-height:1.1;font-weight:600;letter-spacing:-.8px}
 .res p{margin:8px 0 0}
-.res ul{margin:10px 0 0;padding-left:18px}
-.res .row{margin-top:14px}.res button{background:rgba(255,255,255,.7);color:#1d1d24;border-color:#1d1d24}
-.res a{color:#1d1d24}
-.sicher{background:var(--red)}.moeglich{background:var(--ora)}.nein{background:var(--grn)}.unbek{background:var(--card);color:var(--ink)}.unbek a{color:var(--ink)}.unbek button{background:var(--card);color:var(--ink);border-color:var(--line)}
-.hint{color:var(--mut);font-size:14px;margin:8px 0 0}
-.oval{display:inline-flex;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:50%;padding:5px 13px;font:500 11px/1.15 "IBM Plex Mono",monospace;text-align:center}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:0 0 env(safe-area-inset-bottom)}
-nav button{flex:1;max-width:213px;border:0;border-radius:0;min-height:56px;background:none;color:var(--mut);border-top:3px solid transparent}
-nav button[aria-current]{color:var(--ink);border-top-color:var(--ink);background:var(--rosa)}
-h3{font-size:20px;margin:30px 0 6px;font-weight:600;letter-spacing:-.3px}
-.list{list-style:none;padding:0;margin:0;border-top:1px solid var(--soft)}
+.res ul{margin:12px 0 0;padding:0;list-style:none}
+.res li{padding:6px 0 6px 18px;border-top:1px solid rgba(34,22,58,.25);position:relative}
+.res li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:2px;background:var(--dark);transform:rotate(-30deg)}
+.res .row{margin-top:14px;align-items:center}.res button{background:rgba(255,255,255,.75);color:var(--dark)}
+.res a{color:var(--dark);font-weight:500}
+.sicher{background:var(--red)}.moeglich{background:var(--ora)}.nein{background:var(--grn)}.unbek{background:var(--card);color:var(--ink);outline:1px solid var(--soft);outline-offset:-1px}.unbek a{color:var(--ink)}.unbek li{border-color:var(--soft)}
+.unbek button{background:var(--soft);color:var(--ink)}
+.hint{color:var(--mut);font-size:13px;margin:8px 0 0}
+.oval{display:inline-flex;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:50%;padding:5px 13px;font-size:11px;line-height:1.15;text-align:center;font-weight:500}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--soft);display:flex;justify-content:center;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:200px;background:none;color:var(--mut);--cs:0px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+nav button[aria-current]{background:var(--pink);color:var(--dark);font-weight:600}
+h3{font-size:19px;margin:34px 0 8px;font-weight:600;letter-spacing:-.4px;display:flex;align-items:center;gap:10px}
+h3::before{content:"";width:14px;height:14px;background:var(--pink);clip-path:polygon(0 0,100% 0,0 100%);flex:none}
+.list{list-style:none;padding:0;margin:0}
 .list li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--soft)}
-.list small{display:block;color:var(--mut)}
-.tag{flex:none;font:500 12px/1 "IBM Plex Mono",monospace;padding:5px 8px;color:#1d1d24;border:1px solid #1d1d24}
+.list small{display:block;color:var(--mut);font-size:13px}
+.tag{flex:none;font-size:12px;font-weight:600;padding:4px 12px;color:var(--dark);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
 .tag.sicher{background:var(--red)}.tag.moeglich{background:var(--ora)}.tag.nein{background:var(--grn)}
-.x{min-height:38px;padding:0 12px;flex:none}
-textarea{width:100%;min-height:140px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:13px/1.4 "IBM Plex Mono",monospace;padding:10px}
-details{margin-top:20px;border-top:1px solid var(--soft)}summary{font-weight:500;cursor:pointer;min-height:46px;display:flex;align-items:center}
-#upd{position:fixed;left:0;right:0;top:0;z-index:9;background:var(--grn);color:#1d1d24;border-bottom:1px solid #1d1d24;padding:10px 16px calc(10px);padding-top:calc(10px + env(safe-area-inset-top));display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:500}
-#upd[hidden]{display:none}#upd button{min-height:40px;color:#1d1d24;border-color:#1d1d24;background:rgba(255,255,255,.7)}
-.ver{color:var(--mut);font:12px "IBM Plex Mono",monospace;margin:30px 0 0}
+.x{min-height:36px;padding:0 12px;flex:none;font-size:14px}
+textarea{width:100%;min-height:140px;border:1px solid var(--soft);background:var(--card);color:var(--ink);font:13px/1.4 ui-monospace,monospace;padding:10px}
+details{margin-top:22px;border-top:1px solid var(--soft)}summary{font-weight:500;cursor:pointer;min-height:46px;display:flex;align-items:center}
+#upd{position:fixed;left:0;right:0;top:0;z-index:9;background:var(--grn);color:var(--dark);padding:10px 16px 14px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:500;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 6px))}
+#upd[hidden]{display:none}#upd button{min-height:40px;background:rgba(255,255,255,.75);color:var(--dark)}#upd button.pri{background:var(--dark);color:#fff}
+.ver{color:var(--mut);font-size:12px;margin:34px 0 0}
+#mode{position:absolute;right:-4px;top:-6px;z-index:2;min-height:44px;width:44px;padding:0;background:rgba(255,255,255,.8);color:var(--dark);display:flex;align-items:center;justify-content:center}
+#mode svg{width:20px;height:20px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1 1 90px}.seg button[aria-checked=true]{background:var(--pink);color:var(--dark);font-weight:600}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script>try{const t=localStorage.getItem('nm-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 </head>
 <body>
-<header><div><h1>notmymoney</h1><p>Damit dein Geld nicht bei den falschen landet</p></div></header>
+<header><div><button type="button" id="mode" aria-label="Hell oder dunkel umschalten"></button><h1>notmymoney</h1><p>Damit dein Geld nicht bei den falschen landet</p></div></header>
 <div id="upd" role="status" hidden><span id="upd-t"></span><span class="row"><button type="button" id="upd-ok" class="pri">Jetzt aktualisieren</button><button type="button" id="upd-no">Später</button></span></div>
 <main>
 <section id="v-scan">
@@ -112,6 +125,8 @@ details{margin-top:20px;border-top:1px solid var(--soft)}summary{font-weight:500
   <h3>Woher die Daten kommen</h3>
   <p>Die Grundliste enthält bekannte Müller-Marken (Weihenstephan, Sachsenmilch, Landliebe, Homann u. a.) und Handelsmarken, die u. a. von Müller hergestellt werden. Produktdaten zu Barcodes kommen live von <a href="https://world.openfoodfacts.org">Open Food Facts</a>, einer freien Datenbank, in die jeder Produkte eintragen kann.</p>
   <p class="hint" id="stand"></p>
+  <h3>Darstellung</h3>
+  <div class="seg" role="radiogroup" aria-label="Darstellung"><button type="button" role="radio" data-t="light">Hell</button><button type="button" role="radio" data-t="dark">Dunkel</button><button type="button" role="radio" data-t="">Auto</button></div>
   <h3>Version</h3>
   <p>Installiert: <b id="ver-ist"></b><br><span id="ver-status" class="hint"></span></p>
   <div class="row"><button type="button" id="ver-check">Nach Updates suchen</button></div>
@@ -120,7 +135,7 @@ details{margin-top:20px;border-top:1px solid var(--soft)}summary{font-weight:500
 </main>
 <nav><button type="button" data-v="scan" aria-current="page">Prüfen</button><button type="button" data-v="liste">Liste</button><button type="button" data-v="info">Infos</button></nav>
 
-<script>const VERSION = '1.2.0';
+<script>const VERSION = '1.4.0';
 const GRUND = {"stand": "2026-12-12", "hinweis": "Diese Datei ist die Grundliste der App. Einträge einfach ergänzen. sicher = gehört zu Müller, moeglich = wird u. a. von Müller hergestellt.", "molkereicodes": [{"code": "BY 718", "werk": "Molkerei Alois Müller, Aretsried", "stufe": "sicher"}, {"code": "BY 103", "werk": "Molkerei Weihenstephan, Freising", "stufe": "sicher"}, {"code": "SN 016", "werk": "Sachsenmilch, Leppersdorf", "stufe": "sicher"}], "marken": [{"name": "Müller", "alias": ["Molkerei Alois Müller", "Müllermilch", "Mueller", "Muller", "Müller Corner", "Joghurt mit der Ecke", "Froop", "Müllerlight"], "stufe": "sicher", "info": "Hauptmarke der Unternehmensgruppe Theo Müller"}, {"name": "Weihenstephan", "alias": ["Molkerei Weihenstephan"], "stufe": "sicher", "info": "Müller-Marke (Freising)"}, {"name": "Sachsenmilch", "alias": [], "stufe": "sicher", "info": "Müller-Marke (Leppersdorf)"}, {"name": "Käserei Loose", "alias": ["Loose"], "stufe": "sicher", "info": "Müller-Tochter (Leppersdorf)"}, {"name": "Landliebe", "alias": [], "stufe": "sicher", "info": "seit 2023 bei Müller (von FrieslandCampina)"}, {"name": "Südmilch", "alias": [], "stufe": "sicher", "info": "seit 2023 bei Müller (von FrieslandCampina)"}, {"name": "Elinas", "alias": [], "stufe": "sicher", "info": "von Müller übernommen (von Hochwald)"}, {"name": "Lünebest", "alias": ["Luenebest"], "stufe": "sicher", "info": "von Müller übernommen (von Hochwald)"}, {"name": "Homann", "alias": ["Homann Feinkost"], "stufe": "sicher", "info": "Feinkost-Sparte von Müller"}, {"name": "Nadler", "alias": [], "stufe": "sicher", "info": "Homann-Marke (Müller)"}, {"name": "Hamker", "alias": [], "stufe": "sicher", "info": "Homann-Marke (Müller)"}, {"name": "Almhof", "alias": [], "stufe": "sicher", "info": "Müller-Marke in den Niederlanden"}, {"name": "Biac", "alias": [], "stufe": "moeglich", "laden": "Aldi Süd / Aldi Nord", "info": "Probiotischer Drink, Joghurt"}, {"name": "Desira", "alias": [], "stufe": "moeglich", "laden": "Aldi Süd", "info": "Joghurt, Milchreis, Buttermilch-Dessert, Kefir"}, {"name": "Grazil", "alias": ["Sontner Grazil"], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Joghurt-Drink"}, {"name": "Gutes Land", "alias": [], "stufe": "moeglich", "laden": "Netto Marken-Discount", "info": "Frischkäse, Kefir, Milchdrink"}, {"name": "Gut & Günstig", "alias": ["Gut&Günstig", "Gut und Günstig"], "stufe": "moeglich", "laden": "Edeka", "info": "Buttermilch, Kefir"}, {"name": "Hofburger", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Gouda, Maasdamer"}, {"name": "ja!", "alias": [], "stufe": "moeglich", "laden": "REWE", "info": "Buttermilch"}, {"name": "K-Classic", "alias": ["K Classic", "KClassic"], "stufe": "moeglich", "laden": "Kaufland", "info": "Sahne-Milchreis, Joghurt"}, {"name": "Landfein", "alias": [], "stufe": "moeglich", "laden": "Norma", "info": "Buttermilch-Dessert, Joghurt"}, {"name": "Milbona", "alias": [], "stufe": "moeglich", "laden": "Lidl", "info": "Butter, Gouda, Joghurt, Milchreis"}, {"name": "Milfina", "alias": [], "stufe": "moeglich", "laden": "Aldi Süd", "info": "Butter"}, {"name": "Milsa+", "alias": ["Milsa"], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Joghurt"}, {"name": "Milsani", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "H-Milch, Joghurt, Milchreis, Buttermilch"}, {"name": "Sontner", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Joghurt"}, {"name": "Ursi", "alias": [], "stufe": "moeglich", "laden": "Aldi Nord", "info": "Sahne-Milchreis, Pudding"}, {"name": "Lyttos", "alias": [], "stufe": "moeglich", "laden": "Aldi", "info": "Griechischer Joghurt, laut Open Food Facts mit BY 718"}, {"name": "Envia", "alias": [], "stufe": "moeglich", "laden": "Lidl (Frankreich)", "info": "laut Open Food Facts mit BY 718"}, {"name": "Edeka Herzstücke", "alias": ["Herzstücke"], "stufe": "moeglich", "laden": "Edeka", "info": "Skyr, laut Open Food Facts mit BY 718"}, {"name": "T.M.A. Handelsgesellschaft", "alias": ["T.M.A.", "T. M. A.", "TMA Handelsgesellschaft"], "stufe": "moeglich", "info": "Hersteller-Angabe auf vielen Müller-Handelsmarken, Zugehörigkeit nicht bestätigt"}], "ean_praefixe": [{"praefix": "4025500", "info": "Barcode-Präfix der Molkerei Alois Müller", "stufe": "sicher"}, {"praefix": "40255", "laenge": 8, "info": "Kurz-Barcode (EAN-8) der Molkerei Alois Müller", "stufe": "sicher"}, {"praefix": "4008452", "info": "Barcode-Präfix von Weihenstephan", "stufe": "sicher"}, {"praefix": "4067517", "info": "Barcode-Präfix von Landliebe", "stufe": "sicher"}], "eans": []};</script>
 <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
 <script>
@@ -333,6 +348,26 @@ addEventListener('hashchange', () => geh(location.hash.slice(1)));
 function init() { $('#stand').textContent = 'Stand der Grundliste: ' + (grund.stand || 'unbekannt'); malListe(); geh(location.hash.slice(1)) }
 init();
 fetch('daten.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j?.marken) { grund = j; init() } }).catch(() => {});
+/* Hell/Dunkel */
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+const istDunkel = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches };
+function setzeTheme(t) {
+  if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  try { t ? localStorage.setItem('nm-theme', t) : localStorage.removeItem('nm-theme') } catch {}
+  malTheme();
+}
+function malTheme() {
+  const d = istDunkel(); $('#mode').innerHTML = d ? SUN : MOON; $('#mode').setAttribute('aria-label', d ? 'Hell anzeigen' : 'Dunkel anzeigen');
+  let cur = ''; try { cur = localStorage.getItem('nm-theme') || '' } catch {}
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.t === (cur || ''))));
+  document.querySelector('meta[name=theme-color]').content = '#ff8fc7';
+}
+$('#mode').addEventListener('click', () => setzeTheme(istDunkel() ? 'light' : 'dark'));
+document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) setzeTheme(b.dataset.t) });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', malTheme);
+malTheme();
+
 /* Versionscheck */
 const cmpV = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0) } return 0 };
 $('#ver-ist').textContent = VERSION; $('#ver-fuss').textContent = 'notmymoney ' + VERSION;
