@@ -17,3 +17,9 @@ Die Grundliste steht in [`daten.json`](daten.json): Marken, Molkereicodes, Barco
 1. In `index.html` die Zeile `const VERSION = '…'` hochzählen (z. B. `1.1.0` → `1.2.0`).
 2. In `version.json` dieselbe Nummer eintragen, bei `notiz` kurz beschreiben, was neu ist.
 3. Beide Dateien hochladen. Wer die App öffnet, bekommt dann oben den Hinweis „Neue Version … ist da“ und kann mit einem Tipp aktualisieren.
+
+## Lizenz
+
+Copyright (C) 2026 notmymoney-Team
+
+notmymoney ist freie Software unter der GNU Affero General Public License, Version 3 (siehe [`LICENSE`](LICENSE)). Jede und jeder darf die App nutzen, kopieren, verändern und weitergeben. Wer eine veränderte Fassung anbietet, auch nur als Website, muss deren Quellcode ebenfalls unter der AGPL offenlegen.
